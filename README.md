@@ -1,56 +1,36 @@
-# TATA Steel Machine Failure Prediction
+# Tata Steel Machine Failure Prediction (VS Code version)
 
-## 📌 Project Overview
+## Folder layout
+```
+tata_steel_project/
+├── data/
+│   ├── train.csv          <- YOU must copy these two files here
+│   └── test.csv
+├── models/                <- trained model is saved here
+├── Tata_Steel_Machine_Failure_Prediction.ipynb
+├── train_model.py         <- trains + saves the final model without the notebook
+├── app.py                 <- Streamlit app
+└── requirements.txt
+```
 
-A machine learning-based predictive maintenance solution designed to predict potential machine failures using operational and sensor parameters.
+## Setup (once)
+Open the **tata_steel_project** folder in VS Code (File > Open Folder), then in the terminal:
 
-## 🎯 Business Objective
+```bash
+python -m venv .venv
+# Windows:      .venv\Scripts\activate
+# macOS/Linux:  source .venv/bin/activate
+pip install -r requirements.txt
+```
+Install the VS Code **Python** and **Jupyter** extensions, then pick the `.venv` interpreter
+(Ctrl+Shift+P > "Python: Select Interpreter") and select the same kernel at the top-right of the notebook.
 
-The objective is to identify potential machine failures early and support proactive maintenance, reducing unexpected downtime and improving operational efficiency.
+## Run
+1. **Notebook:** open the `.ipynb` and click *Run All*. It saves the model to `models/`.
+2. **Or skip the notebook:** `python train_model.py` (add `--quick` for a faster search).
+3. **App:** `streamlit run app.py` -> opens http://localhost:8501
 
-## 📊 Dataset
-
-- 136K+ machine records
-- Temperature
-- Rotational Speed
-- Torque
-- Tool Wear
-- Machine Failure indicators
-
-## 🛠️ Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Scikit-Learn
-- XGBoost
-- LightGBM
-- Matplotlib
-- Seaborn
-- Streamlit
-
-## 🤖 Machine Learning
-
-Models evaluated:
-- Logistic Regression
-- Random Forest
-- XGBoost
-
-Model optimization included:
-- 5-Fold Cross-Validation
-- GridSearchCV / RandomizedSearchCV
-- Class Weighting
-- ROC-AUC
-- PR-AUC
-
-## 🚀 Deployment
-
-The optimized XGBoost model was deployed using Streamlit to provide real-time machine failure predictions, probability scores, and maintenance alerts.
-
-## 📷 Dashboard
-
-![Dashboard](images/dashboard.png)
-
-## 📈 Key Outcome
-
-Developed an interactive predictive-maintenance application capable of analyzing machine parameters and identifying potential failure risks.
+## Troubleshooting
+- `FileNotFoundError ... data/train.csv`: the CSVs are not in `data/`, or VS Code was opened on a different folder.
+- "Model file ... not found" in the app: run step 1 or 2 first.
+- Always retrain locally rather than reusing a `.pkl` made in Colab; scikit-learn/XGBoost versions can differ.
