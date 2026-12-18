@@ -1,0 +1,10 @@
+# App dependencies (Streamlit Community Cloud installs these automatically)
+streamlit>=1.35
+pandas
+numpy
+joblib
+# IMPORTANT: pin these two to the exact versions printed by the notebook's
+# "Save the File" cell (e.g. scikit-learn==1.6.1). A pickle trained with one
+# version can fail or misbehave when loaded with another.
+scikit-learn
+xgboost
